@@ -1,0 +1,19 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kushbhati:netypact-ktor-client>
+final class io.github.kushbhati.netypact.ktor.client/CallRefusedException : kotlin/RuntimeException { // io.github.kushbhati.netypact.ktor.client/CallRefusedException|null[0]
+    constructor <init>(kotlin/Int, io.github.kushbhati.netypact.dto/ErrorResponse?) // io.github.kushbhati.netypact.ktor.client/CallRefusedException.<init>|<init>(kotlin.Int;io.github.kushbhati.netypact.dto.ErrorResponse?){}[0]
+
+    final val error // io.github.kushbhati.netypact.ktor.client/CallRefusedException.error|{}error[0]
+        final fun <get-error>(): io.github.kushbhati.netypact.dto/ErrorResponse? // io.github.kushbhati.netypact.ktor.client/CallRefusedException.error.<get-error>|<get-error>(){}[0]
+    final val status // io.github.kushbhati.netypact.ktor.client/CallRefusedException.status|{}status[0]
+        final fun <get-status>(): kotlin/Int // io.github.kushbhati.netypact.ktor.client/CallRefusedException.status.<get-status>|<get-status>(){}[0]
+}
+
+final fun <#A: kotlin/Any?> (io.ktor.client/HttpClient).io.github.kushbhati.netypact.ktor.client/bindCall(io.github.kushbhati.netypact.api/Callable<#A>, kotlin/String, io.ktor.http/ContentType? = ..., kotlin.coroutines/SuspendFunction1<io.ktor.client.statement/HttpResponse, kotlin/Throwable> = ...): #A // io.github.kushbhati.netypact.ktor.client/bindCall|bindCall@io.ktor.client.HttpClient(io.github.kushbhati.netypact.api.Callable<0:0>;kotlin.String;io.ktor.http.ContentType?;kotlin.coroutines.SuspendFunction1<io.ktor.client.statement.HttpResponse,kotlin.Throwable>){0§<kotlin.Any?>}[0]
+final suspend fun (io.ktor.client.statement/HttpResponse).io.github.kushbhati.netypact.ktor.client/errorResponseOrNull(): io.github.kushbhati.netypact.dto/ErrorResponse? // io.github.kushbhati.netypact.ktor.client/errorResponseOrNull|errorResponseOrNull@io.ktor.client.statement.HttpResponse(){}[0]

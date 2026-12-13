@@ -1,0 +1,33 @@
+# Build Artifacts
+build/
+
+# Environment Files
+/local.env
+
+# IDE / build tool local state
+.idea/
+.gradle/
+.kotlin/
+
+# AI Toolings
+.claude
+.cursor
+
+### macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+
+### Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+### Linux
+*~
+.directory
+.Trash-*

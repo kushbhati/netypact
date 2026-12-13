@@ -1,0 +1,233 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.kushbhati:netypact-core>
+open annotation class io.github.kushbhati.netypact.api/Api : kotlin/Annotation { // io.github.kushbhati.netypact.api/Api|null[0]
+    constructor <init>(io.github.kushbhati.netypact.api/HttpVerb, kotlin/String = ..., kotlin/Int = ..., kotlin/Int = ...) // io.github.kushbhati.netypact.api/Api.<init>|<init>(io.github.kushbhati.netypact.api.HttpVerb;kotlin.String;kotlin.Int;kotlin.Int){}[0]
+
+    final val empty // io.github.kushbhati.netypact.api/Api.empty|{}empty[0]
+        final fun <get-empty>(): kotlin/Int // io.github.kushbhati.netypact.api/Api.empty.<get-empty>|<get-empty>(){}[0]
+    final val path // io.github.kushbhati.netypact.api/Api.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/Api.path.<get-path>|<get-path>(){}[0]
+    final val success // io.github.kushbhati.netypact.api/Api.success|{}success[0]
+        final fun <get-success>(): kotlin/Int // io.github.kushbhati.netypact.api/Api.success.<get-success>|<get-success>(){}[0]
+    final val verb // io.github.kushbhati.netypact.api/Api.verb|{}verb[0]
+        final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/Api.verb.<get-verb>|<get-verb>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/PathParam : kotlin/Annotation { // io.github.kushbhati.netypact.api/PathParam|null[0]
+    constructor <init>(kotlin/String = ...) // io.github.kushbhati.netypact.api/PathParam.<init>|<init>(kotlin.String){}[0]
+
+    final val name // io.github.kushbhati.netypact.api/PathParam.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kushbhati.netypact.api/PathParam.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/PathScope : kotlin/Annotation { // io.github.kushbhati.netypact.api/PathScope|null[0]
+    constructor <init>(kotlin/String) // io.github.kushbhati.netypact.api/PathScope.<init>|<init>(kotlin.String){}[0]
+
+    final val path // io.github.kushbhati.netypact.api/PathScope.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/PathScope.path.<get-path>|<get-path>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/QueryParam : kotlin/Annotation { // io.github.kushbhati.netypact.api/QueryParam|null[0]
+    constructor <init>(kotlin/String = ...) // io.github.kushbhati.netypact.api/QueryParam.<init>|<init>(kotlin.String){}[0]
+
+    final val name // io.github.kushbhati.netypact.api/QueryParam.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kushbhati.netypact.api/QueryParam.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/RequestBody : kotlin/Annotation { // io.github.kushbhati.netypact.api/RequestBody|null[0]
+    constructor <init>() // io.github.kushbhati.netypact.api/RequestBody.<init>|<init>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/RequestHeader : kotlin/Annotation { // io.github.kushbhati.netypact.api/RequestHeader|null[0]
+    constructor <init>(kotlin/String = ...) // io.github.kushbhati.netypact.api/RequestHeader.<init>|<init>(kotlin.String){}[0]
+
+    final val name // io.github.kushbhati.netypact.api/RequestHeader.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kushbhati.netypact.api/RequestHeader.name.<get-name>|<get-name>(){}[0]
+}
+
+final enum class io.github.kushbhati.netypact.api/HttpVerb : kotlin/Enum<io.github.kushbhati.netypact.api/HttpVerb> { // io.github.kushbhati.netypact.api/HttpVerb|null[0]
+    enum entry DELETE // io.github.kushbhati.netypact.api/HttpVerb.DELETE|null[0]
+    enum entry GET // io.github.kushbhati.netypact.api/HttpVerb.GET|null[0]
+    enum entry PATCH // io.github.kushbhati.netypact.api/HttpVerb.PATCH|null[0]
+    enum entry POST // io.github.kushbhati.netypact.api/HttpVerb.POST|null[0]
+    enum entry PUT // io.github.kushbhati.netypact.api/HttpVerb.PUT|null[0]
+
+    final val entries // io.github.kushbhati.netypact.api/HttpVerb.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kushbhati.netypact.api/HttpVerb> // io.github.kushbhati.netypact.api/HttpVerb.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/HttpVerb.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kushbhati.netypact.api/HttpVerb> // io.github.kushbhati.netypact.api/HttpVerb.values|values#static(){}[0]
+}
+
+final enum class io.github.kushbhati.netypact.error/CommonErrorCode : io.github.kushbhati.netypact.error/ErrorCode, kotlin/Enum<io.github.kushbhati.netypact.error/CommonErrorCode> { // io.github.kushbhati.netypact.error/CommonErrorCode|null[0]
+    enum entry FORBIDDEN // io.github.kushbhati.netypact.error/CommonErrorCode.FORBIDDEN|null[0]
+    enum entry INTERNAL_ERROR // io.github.kushbhati.netypact.error/CommonErrorCode.INTERNAL_ERROR|null[0]
+    enum entry INVALID_PARAMETER // io.github.kushbhati.netypact.error/CommonErrorCode.INVALID_PARAMETER|null[0]
+    enum entry INVALID_REQUEST_FIELD // io.github.kushbhati.netypact.error/CommonErrorCode.INVALID_REQUEST_FIELD|null[0]
+    enum entry MALFORMED_REQUEST // io.github.kushbhati.netypact.error/CommonErrorCode.MALFORMED_REQUEST|null[0]
+    enum entry UNAUTHENTICATED // io.github.kushbhati.netypact.error/CommonErrorCode.UNAUTHENTICATED|null[0]
+    enum entry UNSUPPORTED_MEDIA_TYPE // io.github.kushbhati.netypact.error/CommonErrorCode.UNSUPPORTED_MEDIA_TYPE|null[0]
+    enum entry VALIDATION_FAILED // io.github.kushbhati.netypact.error/CommonErrorCode.VALIDATION_FAILED|null[0]
+
+    final val entries // io.github.kushbhati.netypact.error/CommonErrorCode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.kushbhati.netypact.error/CommonErrorCode> // io.github.kushbhati.netypact.error/CommonErrorCode.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val wire // io.github.kushbhati.netypact.error/CommonErrorCode.wire|{}wire[0]
+        final fun <get-wire>(): kotlin/String // io.github.kushbhati.netypact.error/CommonErrorCode.wire.<get-wire>|<get-wire>(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.kushbhati.netypact.error/CommonErrorCode // io.github.kushbhati.netypact.error/CommonErrorCode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.kushbhati.netypact.error/CommonErrorCode> // io.github.kushbhati.netypact.error/CommonErrorCode.values|values#static(){}[0]
+
+    final object Companion { // io.github.kushbhati.netypact.error/CommonErrorCode.Companion|null[0]
+        final fun fromWire(kotlin/String): io.github.kushbhati.netypact.error/CommonErrorCode? // io.github.kushbhati.netypact.error/CommonErrorCode.Companion.fromWire|fromWire(kotlin.String){}[0]
+    }
+}
+
+abstract interface io.github.kushbhati.netypact.dto/RequestDto { // io.github.kushbhati.netypact.dto/RequestDto|null[0]
+    abstract fun validate(kotlin.collections/MutableList<kotlin/String>) // io.github.kushbhati.netypact.dto/RequestDto.validate|validate(kotlin.collections.MutableList<kotlin.String>){}[0]
+}
+
+abstract interface io.github.kushbhati.netypact.dto/ResponseDto // io.github.kushbhati.netypact.dto/ResponseDto|null[0]
+
+abstract interface io.github.kushbhati.netypact.error/ErrorCode { // io.github.kushbhati.netypact.error/ErrorCode|null[0]
+    abstract val wire // io.github.kushbhati.netypact.error/ErrorCode.wire|{}wire[0]
+        abstract fun <get-wire>(): kotlin/String // io.github.kushbhati.netypact.error/ErrorCode.wire.<get-wire>|<get-wire>(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.kushbhati.netypact.api/Callable { // io.github.kushbhati.netypact.api/Callable|null[0]
+    constructor <init>(io.github.kushbhati.netypact.api/Endpoint, kotlin/Function1<kotlin.coroutines/SuspendFunction1<io.github.kushbhati.netypact.api/OutboundValues, kotlin/Any?>, #A>) // io.github.kushbhati.netypact.api/Callable.<init>|<init>(io.github.kushbhati.netypact.api.Endpoint;kotlin.Function1<kotlin.coroutines.SuspendFunction1<io.github.kushbhati.netypact.api.OutboundValues,kotlin.Any?>,1:0>){}[0]
+
+    final val endpoint // io.github.kushbhati.netypact.api/Callable.endpoint|{}endpoint[0]
+        final fun <get-endpoint>(): io.github.kushbhati.netypact.api/Endpoint // io.github.kushbhati.netypact.api/Callable.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+    final val make // io.github.kushbhati.netypact.api/Callable.make|{}make[0]
+        final fun <get-make>(): kotlin/Function1<kotlin.coroutines/SuspendFunction1<io.github.kushbhati.netypact.api/OutboundValues, kotlin/Any?>, #A> // io.github.kushbhati.netypact.api/Callable.make.<get-make>|<get-make>(){}[0]
+}
+
+final class <#A: kotlin/Any?> io.github.kushbhati.netypact.api/Routable { // io.github.kushbhati.netypact.api/Routable|null[0]
+    constructor <init>(io.github.kushbhati.netypact.api/Endpoint, kotlin.coroutines/SuspendFunction2<#A, io.github.kushbhati.netypact.api/InboundValues, kotlin/Any?>) // io.github.kushbhati.netypact.api/Routable.<init>|<init>(io.github.kushbhati.netypact.api.Endpoint;kotlin.coroutines.SuspendFunction2<1:0,io.github.kushbhati.netypact.api.InboundValues,kotlin.Any?>){}[0]
+
+    final val endpoint // io.github.kushbhati.netypact.api/Routable.endpoint|{}endpoint[0]
+        final fun <get-endpoint>(): io.github.kushbhati.netypact.api/Endpoint // io.github.kushbhati.netypact.api/Routable.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+
+    final suspend fun serve(#A, kotlin/Function1<kotlin/String, kotlin/String?>, kotlin/Function1<kotlin/String, kotlin/String?>, kotlin/Any?): kotlin/Any? // io.github.kushbhati.netypact.api/Routable.serve|serve(1:0;kotlin.Function1<kotlin.String,kotlin.String?>;kotlin.Function1<kotlin.String,kotlin.String?>;kotlin.Any?){}[0]
+}
+
+final class io.github.kushbhati.netypact.api/Endpoint { // io.github.kushbhati.netypact.api/Endpoint|null[0]
+    constructor <init>(io.github.kushbhati.netypact.api/HttpVerb, kotlin/String, kotlin.reflect/KType? = ..., kotlin.reflect/KType? = ..., kotlin/Int = ..., kotlin/Int? = ...) // io.github.kushbhati.netypact.api/Endpoint.<init>|<init>(io.github.kushbhati.netypact.api.HttpVerb;kotlin.String;kotlin.reflect.KType?;kotlin.reflect.KType?;kotlin.Int;kotlin.Int?){}[0]
+
+    final val bodyType // io.github.kushbhati.netypact.api/Endpoint.bodyType|{}bodyType[0]
+        final fun <get-bodyType>(): kotlin.reflect/KType? // io.github.kushbhati.netypact.api/Endpoint.bodyType.<get-bodyType>|<get-bodyType>(){}[0]
+    final val empty // io.github.kushbhati.netypact.api/Endpoint.empty|{}empty[0]
+        final fun <get-empty>(): kotlin/Int? // io.github.kushbhati.netypact.api/Endpoint.empty.<get-empty>|<get-empty>(){}[0]
+    final val path // io.github.kushbhati.netypact.api/Endpoint.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/Endpoint.path.<get-path>|<get-path>(){}[0]
+    final val resultType // io.github.kushbhati.netypact.api/Endpoint.resultType|{}resultType[0]
+        final fun <get-resultType>(): kotlin.reflect/KType? // io.github.kushbhati.netypact.api/Endpoint.resultType.<get-resultType>|<get-resultType>(){}[0]
+    final val success // io.github.kushbhati.netypact.api/Endpoint.success|{}success[0]
+        final fun <get-success>(): kotlin/Int // io.github.kushbhati.netypact.api/Endpoint.success.<get-success>|<get-success>(){}[0]
+    final val verb // io.github.kushbhati.netypact.api/Endpoint.verb|{}verb[0]
+        final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/Endpoint.verb.<get-verb>|<get-verb>(){}[0]
+
+    final fun component1(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/Endpoint.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.kushbhati.netypact.api/Endpoint.component2|component2(){}[0]
+    final fun component3(): kotlin.reflect/KType? // io.github.kushbhati.netypact.api/Endpoint.component3|component3(){}[0]
+    final fun component4(): kotlin.reflect/KType? // io.github.kushbhati.netypact.api/Endpoint.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // io.github.kushbhati.netypact.api/Endpoint.component5|component5(){}[0]
+    final fun component6(): kotlin/Int? // io.github.kushbhati.netypact.api/Endpoint.component6|component6(){}[0]
+    final fun copy(io.github.kushbhati.netypact.api/HttpVerb = ..., kotlin/String = ..., kotlin.reflect/KType? = ..., kotlin.reflect/KType? = ..., kotlin/Int = ..., kotlin/Int? = ...): io.github.kushbhati.netypact.api/Endpoint // io.github.kushbhati.netypact.api/Endpoint.copy|copy(io.github.kushbhati.netypact.api.HttpVerb;kotlin.String;kotlin.reflect.KType?;kotlin.reflect.KType?;kotlin.Int;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kushbhati.netypact.api/Endpoint.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kushbhati.netypact.api/Endpoint.hashCode|hashCode(){}[0]
+    final fun segments(kotlin.collections/Map<kotlin/String, kotlin/String> = ...): kotlin.collections/List<kotlin/String> // io.github.kushbhati.netypact.api/Endpoint.segments|segments(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun toString(): kotlin/String // io.github.kushbhati.netypact.api/Endpoint.toString|toString(){}[0]
+}
+
+final class io.github.kushbhati.netypact.api/InboundValues { // io.github.kushbhati.netypact.api/InboundValues|null[0]
+    final val body // io.github.kushbhati.netypact.api/InboundValues.body|{}body[0]
+        final fun <get-body>(): kotlin/Any? // io.github.kushbhati.netypact.api/InboundValues.body.<get-body>|<get-body>(){}[0]
+
+    final fun header(kotlin/String): kotlin/String // io.github.kushbhati.netypact.api/InboundValues.header|header(kotlin.String){}[0]
+    final fun headerOrNull(kotlin/String): kotlin/String? // io.github.kushbhati.netypact.api/InboundValues.headerOrNull|headerOrNull(kotlin.String){}[0]
+    final fun missing(kotlin/String): kotlin/Nothing // io.github.kushbhati.netypact.api/InboundValues.missing|missing(kotlin.String){}[0]
+    final fun value(kotlin/String): kotlin/String // io.github.kushbhati.netypact.api/InboundValues.value|value(kotlin.String){}[0]
+    final fun valueOrNull(kotlin/String): kotlin/String? // io.github.kushbhati.netypact.api/InboundValues.valueOrNull|valueOrNull(kotlin.String){}[0]
+    final inline fun <#A1: kotlin/Any?> header(kotlin/String, kotlin/Function1<kotlin/String, #A1>): #A1 // io.github.kushbhati.netypact.api/InboundValues.header|header(kotlin.String;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+    final inline fun <#A1: kotlin/Any?> headerOrNull(kotlin/String, kotlin/Function1<kotlin/String, #A1>): #A1? // io.github.kushbhati.netypact.api/InboundValues.headerOrNull|headerOrNull(kotlin.String;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+    final inline fun <#A1: kotlin/Any?> value(kotlin/String, kotlin/Function1<kotlin/String, #A1>): #A1 // io.github.kushbhati.netypact.api/InboundValues.value|value(kotlin.String;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+    final inline fun <#A1: kotlin/Any?> valueOrNull(kotlin/String, kotlin/Function1<kotlin/String, #A1>): #A1? // io.github.kushbhati.netypact.api/InboundValues.valueOrNull|valueOrNull(kotlin.String;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+}
+
+final class io.github.kushbhati.netypact.api/MalformedValueException : kotlin/RuntimeException { // io.github.kushbhati.netypact.api/MalformedValueException|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // io.github.kushbhati.netypact.api/MalformedValueException.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val name // io.github.kushbhati.netypact.api/MalformedValueException.name|{}name[0]
+        final fun <get-name>(): kotlin/String // io.github.kushbhati.netypact.api/MalformedValueException.name.<get-name>|<get-name>(){}[0]
+}
+
+final class io.github.kushbhati.netypact.api/OutboundValues { // io.github.kushbhati.netypact.api/OutboundValues|null[0]
+    constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Any? = ...) // io.github.kushbhati.netypact.api/OutboundValues.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Any?){}[0]
+
+    final val body // io.github.kushbhati.netypact.api/OutboundValues.body|{}body[0]
+        final fun <get-body>(): kotlin/Any? // io.github.kushbhati.netypact.api/OutboundValues.body.<get-body>|<get-body>(){}[0]
+    final val headers // io.github.kushbhati.netypact.api/OutboundValues.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.headers.<get-headers>|<get-headers>(){}[0]
+    final val path // io.github.kushbhati.netypact.api/OutboundValues.path|{}path[0]
+        final fun <get-path>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.path.<get-path>|<get-path>(){}[0]
+    final val query // io.github.kushbhati.netypact.api/OutboundValues.query|{}query[0]
+        final fun <get-query>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.query.<get-query>|<get-query>(){}[0]
+
+    final fun component1(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.kushbhati.netypact.api/OutboundValues.component3|component3(){}[0]
+    final fun component4(): kotlin/Any? // io.github.kushbhati.netypact.api/OutboundValues.component4|component4(){}[0]
+    final fun copy(kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/Any? = ...): io.github.kushbhati.netypact.api/OutboundValues // io.github.kushbhati.netypact.api/OutboundValues.copy|copy(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.Any?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kushbhati.netypact.api/OutboundValues.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kushbhati.netypact.api/OutboundValues.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kushbhati.netypact.api/OutboundValues.toString|toString(){}[0]
+}
+
+final class io.github.kushbhati.netypact.dto/ErrorResponse { // io.github.kushbhati.netypact.dto/ErrorResponse|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/List<kotlin/String>? = ..., kotlin/String? = ...) // io.github.kushbhati.netypact.dto/ErrorResponse.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.List<kotlin.String>?;kotlin.String?){}[0]
+
+    final val code // io.github.kushbhati.netypact.dto/ErrorResponse.code|{}code[0]
+        final fun <get-code>(): kotlin/String // io.github.kushbhati.netypact.dto/ErrorResponse.code.<get-code>|<get-code>(){}[0]
+    final val correlationId // io.github.kushbhati.netypact.dto/ErrorResponse.correlationId|{}correlationId[0]
+        final fun <get-correlationId>(): kotlin/String? // io.github.kushbhati.netypact.dto/ErrorResponse.correlationId.<get-correlationId>|<get-correlationId>(){}[0]
+    final val details // io.github.kushbhati.netypact.dto/ErrorResponse.details|{}details[0]
+        final fun <get-details>(): kotlin.collections/List<kotlin/String>? // io.github.kushbhati.netypact.dto/ErrorResponse.details.<get-details>|<get-details>(){}[0]
+    final val message // io.github.kushbhati.netypact.dto/ErrorResponse.message|{}message[0]
+        final fun <get-message>(): kotlin/String // io.github.kushbhati.netypact.dto/ErrorResponse.message.<get-message>|<get-message>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.kushbhati.netypact.dto/ErrorResponse.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.kushbhati.netypact.dto/ErrorResponse.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<kotlin/String>? // io.github.kushbhati.netypact.dto/ErrorResponse.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.kushbhati.netypact.dto/ErrorResponse.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin/String? = ...): io.github.kushbhati.netypact.dto/ErrorResponse // io.github.kushbhati.netypact.dto/ErrorResponse.copy|copy(kotlin.String;kotlin.String;kotlin.collections.List<kotlin.String>?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.kushbhati.netypact.dto/ErrorResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.kushbhati.netypact.dto/ErrorResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.kushbhati.netypact.dto/ErrorResponse.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.kushbhati.netypact.dto/ErrorResponse> { // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer|null[0]
+        final val descriptor // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.kushbhati.netypact.dto/ErrorResponse // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.kushbhati.netypact.dto/ErrorResponse) // io.github.kushbhati.netypact.dto/ErrorResponse.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.kushbhati.netypact.dto.ErrorResponse){}[0]
+    }
+
+    final object Companion { // io.github.kushbhati.netypact.dto/ErrorResponse.Companion|null[0]
+        final val $childSerializers // io.github.kushbhati.netypact.dto/ErrorResponse.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.kushbhati.netypact.dto/ErrorResponse> // io.github.kushbhati.netypact.dto/ErrorResponse.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final fun (io.github.kushbhati.netypact.dto/RequestDto).io.github.kushbhati.netypact.validation/validate(): kotlin.collections/List<kotlin/String> // io.github.kushbhati.netypact.validation/validate|validate@io.github.kushbhati.netypact.dto.RequestDto(){}[0]
+final fun (kotlin.collections/MutableList<kotlin/String>).io.github.kushbhati.netypact.validation/validateNested(kotlin/String, io.github.kushbhati.netypact.dto/RequestDto?) // io.github.kushbhati.netypact.validation/validateNested|validateNested@kotlin.collections.MutableList<kotlin.String>(kotlin.String;io.github.kushbhati.netypact.dto.RequestDto?){}[0]
+final fun (kotlin.collections/MutableList<kotlin/String>).io.github.kushbhati.netypact.validation/validateNested(kotlin/String, kotlin.collections/List<io.github.kushbhati.netypact.dto/RequestDto>?) // io.github.kushbhati.netypact.validation/validateNested|validateNested@kotlin.collections.MutableList<kotlin.String>(kotlin.String;kotlin.collections.List<io.github.kushbhati.netypact.dto.RequestDto>?){}[0]
+final inline fun <#A: kotlin/Any?> io.github.kushbhati.netypact.api/readingValue(kotlin/String, kotlin/Function0<#A>): #A // io.github.kushbhati.netypact.api/readingValue|readingValue(kotlin.String;kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]

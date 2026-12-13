@@ -1,0 +1,30 @@
+public final class io/github/kushbhati/netypact/ktor/server/ForbiddenException : io/github/kushbhati/netypact/ktor/server/RejectedRequestException {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/kushbhati/netypact/ktor/server/InvalidRequestFieldException : io/github/kushbhati/netypact/ktor/server/RejectedRequestException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getField ()Ljava/lang/String;
+}
+
+public final class io/github/kushbhati/netypact/ktor/server/MountRouteKt {
+	public static final fun mountRoute (Lio/ktor/server/routing/Route;Lio/github/kushbhati/netypact/api/Routable;Ljava/lang/Object;)Lio/ktor/server/routing/Route;
+}
+
+public abstract class io/github/kushbhati/netypact/ktor/server/RejectedRequestException : java/lang/RuntimeException {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/kushbhati/netypact/ktor/server/RejectionsKt {
+	public static final fun configureRejections (Lio/ktor/server/plugins/statuspages/StatusPagesConfig;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun configureRejections$default (Lio/ktor/server/plugins/statuspages/StatusPagesConfig;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class io/github/kushbhati/netypact/ktor/server/UnauthenticatedException : io/github/kushbhati/netypact/ktor/server/RejectedRequestException {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
