@@ -4,6 +4,11 @@ All notable changes to Netypact are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- `Mounter` in `netypact-core`, and generated `mountRoute(api)` and `mountRoute<Contract>(api)` overloads on it for each contract, all in the package `io.github.kushbhati.netypact.mount`. A server names the contract it implements, or passes an implementation of it, instead of its generated `Routable`.
+- `Route.contracts { }` in `netypact-ktor-server`, which mounts those overloads on a Ktor route.
+
 ### Changed
 
 - **Breaking:** `@Api` is renamed to `@ApiContract`, and `@PathScope` to `@ApiPath`. Their arguments and behaviour are unchanged, so the rename is a find-and-replace on the annotation and its import.
