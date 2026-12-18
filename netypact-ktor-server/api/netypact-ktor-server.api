@@ -1,3 +1,7 @@
+public final class io/github/kushbhati/netypact/ktor/server/ContractsKt {
+	public static final fun contracts (Lio/ktor/server/routing/Route;Lkotlin/jvm/functions/Function1;)V
+}
+
 public final class io/github/kushbhati/netypact/ktor/server/ForbiddenException : io/github/kushbhati/netypact/ktor/server/RejectedRequestException {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;)V
