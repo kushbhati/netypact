@@ -45,7 +45,7 @@ The diff in `api/` is what reviewers read to see what changed for users. Keep it
 - **Keep to this repository.** Describe the change in terms of Netypact alone. Leave out the projects that use it, other repositories, and plans made elsewhere. Testing should be steps anyone with this repository can repeat.
 - Mark a PR that breaks the public API with the `breaking` label, and say how to migrate under "Breaking changes".
 - Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for anything users will notice.
-- CI runs `./gradlew check` on every PR. It has to pass before a merge.
+- CI runs `./gradlew check` on every PR that changes code. It has to pass before a merge.
 
 ## License
 
