@@ -19,9 +19,9 @@ fun interface AddNote {
 
 | Artifact | Targets | What it holds |
 |---|---|---|
-| `netypact-core` | all | `@ApiContract` and the parameter annotations, `Endpoint`, `ErrorResponse`, error codes, request validation helpers |
-| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable` and `<Name>Callable` |
-| `netypact-ktor-server` | JVM | `mountRoute` and `configureRejections` for Ktor's `StatusPages` |
+| `netypact-core` | all | `@ApiContract` and the parameter annotations, `Endpoint`, `Mounter`, `ErrorResponse`, error codes, request validation helpers |
+| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable`, `<Name>Callable` and `mountRoute` overloads |
+| `netypact-ktor-server` | JVM | `contracts`, `mountRoute` and `configureRejections` for Ktor's `StatusPages` |
 | `netypact-ktor-client` | all | `bindCall` for a Ktor `HttpClient` |
 
 All modules are published under the group `io.github.kushbhati`. The multiplatform modules target JVM, iOS (`iosX64`, `iosArm64`, `iosSimulatorArm64`), JS (browser) and Wasm (browser).
@@ -115,10 +115,16 @@ fun Application.module() {
     }
 
     routing {
-        mountRoute(AddNoteRoutable, AddNote { board, trace, note -> notes.add(board, note) })
+        contracts {
+            mountRoute<AddNote> { board, trace, note -> notes.add(board, note) }
+            mountRoute(removeNote)
+            mountRoute<ArchiveNote>(notesService)
+        }
     }
 }
 ```
+
+Inside `contracts`, each contract has its own `mountRoute` overloads. An object that implements one contract mounts as `mountRoute(impl)`. A lambda needs the type argument, `mountRoute<AddNote> { ... }`, and so does an object that implements several contracts, once for each. The overloads for every contract are generated into one package, so a single `import io.github.kushbhati.netypact.mount.mountRoute` reaches all of them. Outside the block, `mountRoute(AddNoteRoutable, impl)` mounts a generated `Routable` directly.
 
 `configureRejections` covers failures that happen before your implementation runs. These are unreadable bodies, unsupported media types, path or query values of the wrong shape, and the `InvalidRequestFieldException`, `UnauthenticatedException` and `ForbiddenException` types. It answers each one with an `ErrorResponse`.
 
