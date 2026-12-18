@@ -19,18 +19,18 @@ open annotation class io.github.kushbhati.netypact.api/ApiContract : kotlin/Anno
         final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/ApiContract.verb.<get-verb>|<get-verb>(){}[0]
 }
 
+open annotation class io.github.kushbhati.netypact.api/ApiPath : kotlin/Annotation { // io.github.kushbhati.netypact.api/ApiPath|null[0]
+    constructor <init>(kotlin/String) // io.github.kushbhati.netypact.api/ApiPath.<init>|<init>(kotlin.String){}[0]
+
+    final val path // io.github.kushbhati.netypact.api/ApiPath.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/ApiPath.path.<get-path>|<get-path>(){}[0]
+}
+
 open annotation class io.github.kushbhati.netypact.api/PathParam : kotlin/Annotation { // io.github.kushbhati.netypact.api/PathParam|null[0]
     constructor <init>(kotlin/String = ...) // io.github.kushbhati.netypact.api/PathParam.<init>|<init>(kotlin.String){}[0]
 
     final val name // io.github.kushbhati.netypact.api/PathParam.name|{}name[0]
         final fun <get-name>(): kotlin/String // io.github.kushbhati.netypact.api/PathParam.name.<get-name>|<get-name>(){}[0]
-}
-
-open annotation class io.github.kushbhati.netypact.api/PathScope : kotlin/Annotation { // io.github.kushbhati.netypact.api/PathScope|null[0]
-    constructor <init>(kotlin/String) // io.github.kushbhati.netypact.api/PathScope.<init>|<init>(kotlin.String){}[0]
-
-    final val path // io.github.kushbhati.netypact.api/PathScope.path|{}path[0]
-        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/PathScope.path.<get-path>|<get-path>(){}[0]
 }
 
 open annotation class io.github.kushbhati.netypact.api/QueryParam : kotlin/Annotation { // io.github.kushbhati.netypact.api/QueryParam|null[0]

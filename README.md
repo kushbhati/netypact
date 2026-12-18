@@ -89,10 +89,10 @@ Each annotation takes an optional wire name. If you leave it out, the parameter'
 
 These are part of the contract, because a client is written against them.
 
-`@PathScope` puts a shared prefix on every operation under an interface:
+`@ApiPath` puts a shared prefix on every operation under an interface:
 
 ```kotlin
-@PathScope("/v1/orgs/{org}")
+@ApiPath("/v1/orgs/{org}")
 interface Orgs
 
 @ApiContract(HttpVerb.DELETE, "/members/{member}")

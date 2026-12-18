@@ -6,7 +6,7 @@ All notable changes to Netypact are recorded here. The format follows [Keep a Ch
 
 ### Changed
 
-- **Breaking:** `@Api` is renamed to `@ApiContract`. Its arguments and behaviour are unchanged, so the rename is a find-and-replace on the annotation and its import.
+- **Breaking:** `@Api` is renamed to `@ApiContract`, and `@PathScope` to `@ApiPath`. Their arguments and behaviour are unchanged, so the rename is a find-and-replace on the annotation and its import.
 - `@ApiContract` is now kept in class files (`BINARY` retention), so processors in other modules can find contracts that come from a compiled dependency.
 
 ## [0.1.0-experimental.1] - 2026-12-13

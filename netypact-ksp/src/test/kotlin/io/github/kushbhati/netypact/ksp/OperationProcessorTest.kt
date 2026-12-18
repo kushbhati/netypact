@@ -66,13 +66,13 @@ class OperationProcessorTest {
     }
 
     @Test
-    fun `joins path scopes onto the operation path`() {
+    fun `joins @ApiPath prefixes onto the operation path`() {
         val compiled = compile(
             """
-            @PathScope("/v1")
+            @ApiPath("/v1")
             interface V1
 
-            @PathScope("/orgs/{org}")
+            @ApiPath("/orgs/{org}")
             interface Orgs : V1
 
             @ApiContract(HttpVerb.DELETE, "/members/{member}")
@@ -212,12 +212,12 @@ class OperationProcessorTest {
     ).assertRejected("GetNote.id carries more than one mark")
 
     @Test
-    fun `rejects an operation under two path scopes`() = compile(
+    fun `rejects an operation under two @ApiPath interfaces`() = compile(
         """
-        @PathScope("/a")
+        @ApiPath("/a")
         interface A
 
-        @PathScope("/b")
+        @ApiPath("/b")
         interface B
 
         @ApiContract(HttpVerb.GET, "/notes")
@@ -225,7 +225,7 @@ class OperationProcessorTest {
             suspend fun list(): String
         }
         """,
-    ).assertRejected("ListNotes is under more than one @PathScope")
+    ).assertRejected("ListNotes is under more than one @ApiPath")
 
     private class Compiled(
         val result: JvmCompilationResult,

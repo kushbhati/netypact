@@ -11,7 +11,7 @@ annotation class ApiContract(
 
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.SOURCE)
-annotation class PathScope(val path: String)
+annotation class ApiPath(val path: String)
 
 @Target(AnnotationTarget.VALUE_PARAMETER)
 @Retention(AnnotationRetention.SOURCE)

@@ -70,7 +70,7 @@ class OperationProcessor(
         val empty = api.argument<Int>("empty") ?: 204
 
         val scopes = scopes(operation) ?: return null
-        val path = scopes.joinToString("") { it.scopePath().orEmpty() } + declaredPath
+        val path = scopes.joinToString("") { it.apiPath().orEmpty() } + declaredPath
 
         if (!path.startsWith("/")) {
             return error(operation, "$name is mounted on '$path', which does not start with '/'")
@@ -131,7 +131,7 @@ class OperationProcessor(
     private fun scopes(operation: KSClassDeclaration): List<KSClassDeclaration>? {
         val direct = operation.superTypes
             .mapNotNull { it.resolve().declaration as? KSClassDeclaration }
-            .filter { it.scopePath() != null }
+            .filter { it.apiPath() != null }
             .toList()
 
         return when (direct.size) {
@@ -139,7 +139,7 @@ class OperationProcessor(
             1 -> scopes(direct.single())?.plus(direct.single())
             else -> error(
                 operation,
-                "${operation.nestedName()} is under more than one @PathScope " +
+                "${operation.nestedName()} is under more than one @ApiPath " +
                     "(${direct.joinToString { it.simpleName.asString() }}); they have no order",
             )
         }
@@ -224,8 +224,8 @@ class OperationProcessor(
             .asReversed()
             .joinToString(".") { it.simpleName.asString() }
 
-    private fun KSClassDeclaration.scopePath(): String? = annotations
-        .firstOrNull { it.netypactName() == "PathScope" }
+    private fun KSClassDeclaration.apiPath(): String? = annotations
+        .firstOrNull { it.netypactName() == "ApiPath" }
         ?.argument<String>("path")
 
     private fun <T> error(at: KSClassDeclaration, message: String): T? {
@@ -246,7 +246,7 @@ class OperationProcessor(
 
         val PLACEHOLDER = Regex("""\{([^}]+)}""")
 
-        val OWN = setOf("ApiContract", "PathScope", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
+        val OWN = setOf("ApiContract", "ApiPath", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
 
         val IMPORTS = listOf(
             "io.github.kushbhati.netypact.api.Callable",

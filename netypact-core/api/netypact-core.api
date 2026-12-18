@@ -5,6 +5,10 @@ public abstract interface annotation class io/github/kushbhati/netypact/api/ApiC
 	public abstract fun verb ()Lio/github/kushbhati/netypact/api/HttpVerb;
 }
 
+public abstract interface annotation class io/github/kushbhati/netypact/api/ApiPath : java/lang/annotation/Annotation {
+	public abstract fun path ()Ljava/lang/String;
+}
+
 public final class io/github/kushbhati/netypact/api/Callable {
 	public fun <init> (Lio/github/kushbhati/netypact/api/Endpoint;Lkotlin/jvm/functions/Function1;)V
 	public final fun getEndpoint ()Lio/github/kushbhati/netypact/api/Endpoint;
@@ -85,10 +89,6 @@ public final class io/github/kushbhati/netypact/api/OutboundValues {
 
 public abstract interface annotation class io/github/kushbhati/netypact/api/PathParam : java/lang/annotation/Annotation {
 	public abstract fun name ()Ljava/lang/String;
-}
-
-public abstract interface annotation class io/github/kushbhati/netypact/api/PathScope : java/lang/annotation/Annotation {
-	public abstract fun path ()Ljava/lang/String;
 }
 
 public abstract interface annotation class io/github/kushbhati/netypact/api/QueryParam : java/lang/annotation/Annotation {
