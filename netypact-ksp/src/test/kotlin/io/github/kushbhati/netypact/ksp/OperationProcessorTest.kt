@@ -24,7 +24,7 @@ class OperationProcessorTest {
             @Serializable
             data class Note(val text: String)
 
-            @Api(HttpVerb.POST, "/boards/{board}/notes", success = 201)
+            @ApiContract(HttpVerb.POST, "/boards/{board}/notes", success = 201)
             fun interface AddNote {
                 suspend fun add(
                     @PathParam board: Uuid,
@@ -54,7 +54,7 @@ class OperationProcessorTest {
             """
             enum class Sort { NEWEST; override fun toString() = "newest-first" }
 
-            @Api(HttpVerb.GET, "/notes")
+            @ApiContract(HttpVerb.GET, "/notes")
             fun interface ListNotes {
                 suspend fun list(@QueryParam sort: Sort): List<String>
             }
@@ -75,7 +75,7 @@ class OperationProcessorTest {
             @PathScope("/orgs/{org}")
             interface Orgs : V1
 
-            @Api(HttpVerb.DELETE, "/members/{member}")
+            @ApiContract(HttpVerb.DELETE, "/members/{member}")
             fun interface RemoveMember : Orgs {
                 suspend fun remove(@PathParam org: String, @PathParam member: Long)
             }
@@ -99,7 +99,7 @@ class OperationProcessorTest {
 
         val compiled = compile(
             """
-            @Api(HttpVerb.GET, "/notes/{id}")
+            @ApiContract(HttpVerb.GET, "/notes/{id}")
             fun interface GetNote {
                 suspend fun get(@javax.ws.rs.PathParam("id") id: String): String
             }
@@ -111,29 +111,29 @@ class OperationProcessorTest {
     }
 
     @Test
-    fun `rejects an @Api that is not an interface`() = compile(
+    fun `rejects an @ApiContract that is not an interface`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         abstract class ListNotes {
             abstract suspend fun list(): String
         }
         """,
-    ).assertRejected("ListNotes is marked @Api but is not an interface")
+    ).assertRejected("ListNotes is marked @ApiContract but is not an interface")
 
     @Test
-    fun `rejects an @Api that is not a fun interface`() = compile(
+    fun `rejects an @ApiContract that is not a fun interface`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         interface ListNotes {
             suspend fun list(): String
         }
         """,
-    ).assertRejected("ListNotes is marked @Api but is not a fun interface")
+    ).assertRejected("ListNotes is marked @ApiContract but is not a fun interface")
 
     @Test
     fun `rejects an operation that is not suspend`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         fun interface ListNotes {
             fun list(): String
         }
@@ -143,7 +143,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects an operation with more than one call`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         fun interface ListNotes {
             suspend fun list(): String
             suspend fun count(): Int
@@ -154,7 +154,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects a path that does not start with a slash`() = compile(
         """
-        @Api(HttpVerb.GET, "notes")
+        @ApiContract(HttpVerb.GET, "notes")
         fun interface ListNotes {
             suspend fun list(): String
         }
@@ -164,7 +164,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects a placeholder no member claims`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes/{id}")
+        @ApiContract(HttpVerb.GET, "/notes/{id}")
         fun interface GetNote {
             suspend fun get(): String
         }
@@ -174,7 +174,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects a path member with no placeholder`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         fun interface GetNote {
             suspend fun get(@PathParam id: String): String
         }
@@ -184,7 +184,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects more than one body`() = compile(
         """
-        @Api(HttpVerb.POST, "/notes")
+        @ApiContract(HttpVerb.POST, "/notes")
         fun interface AddNote {
             suspend fun add(@RequestBody first: String, @RequestBody second: String): String
         }
@@ -194,7 +194,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects a member type a URL cannot carry`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         fun interface ListNotes {
             suspend fun list(@QueryParam tags: List<String>): String
         }
@@ -204,7 +204,7 @@ class OperationProcessorTest {
     @Test
     fun `rejects a member with two marks`() = compile(
         """
-        @Api(HttpVerb.GET, "/notes/{id}")
+        @ApiContract(HttpVerb.GET, "/notes/{id}")
         fun interface GetNote {
             suspend fun get(@PathParam @QueryParam id: String): String
         }
@@ -220,7 +220,7 @@ class OperationProcessorTest {
         @PathScope("/b")
         interface B
 
-        @Api(HttpVerb.GET, "/notes")
+        @ApiContract(HttpVerb.GET, "/notes")
         fun interface ListNotes : A, B {
             suspend fun list(): String
         }

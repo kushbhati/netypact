@@ -1,4 +1,4 @@
-public abstract interface annotation class io/github/kushbhati/netypact/api/Api : java/lang/annotation/Annotation {
+public abstract interface annotation class io/github/kushbhati/netypact/api/ApiContract : java/lang/annotation/Annotation {
 	public abstract fun empty ()I
 	public abstract fun path ()Ljava/lang/String;
 	public abstract fun success ()I

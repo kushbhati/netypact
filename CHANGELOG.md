@@ -4,6 +4,13 @@ All notable changes to Netypact are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `@Api` is renamed to `@ApiContract`. Its arguments and behaviour are unchanged, so the rename is a find-and-replace on the annotation and its import.
+- `@ApiContract` is now kept in class files (`BINARY` retention), so processors in other modules can find contracts that come from a compiled dependency.
+
+## [0.1.0-experimental.1] - 2026-12-13
+
 ### Added
 
 - `netypact-core`:
@@ -24,4 +31,5 @@ All notable changes to Netypact are recorded here. The format follows [Keep a Ch
   - `CallRefusedException`.
   - `errorResponseOrNull`.
 
-[Unreleased]: https://github.com/kushbhati/netypact/commits/main
+[Unreleased]: https://github.com/kushbhati/netypact/compare/v0.1.0-experimental.1...main
+[0.1.0-experimental.1]: https://github.com/kushbhati/netypact/releases/tag/v0.1.0-experimental.1

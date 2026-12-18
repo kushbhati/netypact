@@ -1,8 +1,8 @@
 package io.github.kushbhati.netypact.api
 
 @Target(AnnotationTarget.CLASS)
-@Retention(AnnotationRetention.SOURCE)
-annotation class Api(
+@Retention(AnnotationRetention.BINARY)
+annotation class ApiContract(
     val verb: HttpVerb,
     val path: String = "",
     val success: Int = 200,

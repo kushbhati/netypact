@@ -6,17 +6,17 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.kushbhati:netypact-core>
-open annotation class io.github.kushbhati.netypact.api/Api : kotlin/Annotation { // io.github.kushbhati.netypact.api/Api|null[0]
-    constructor <init>(io.github.kushbhati.netypact.api/HttpVerb, kotlin/String = ..., kotlin/Int = ..., kotlin/Int = ...) // io.github.kushbhati.netypact.api/Api.<init>|<init>(io.github.kushbhati.netypact.api.HttpVerb;kotlin.String;kotlin.Int;kotlin.Int){}[0]
+open annotation class io.github.kushbhati.netypact.api/ApiContract : kotlin/Annotation { // io.github.kushbhati.netypact.api/ApiContract|null[0]
+    constructor <init>(io.github.kushbhati.netypact.api/HttpVerb, kotlin/String = ..., kotlin/Int = ..., kotlin/Int = ...) // io.github.kushbhati.netypact.api/ApiContract.<init>|<init>(io.github.kushbhati.netypact.api.HttpVerb;kotlin.String;kotlin.Int;kotlin.Int){}[0]
 
-    final val empty // io.github.kushbhati.netypact.api/Api.empty|{}empty[0]
-        final fun <get-empty>(): kotlin/Int // io.github.kushbhati.netypact.api/Api.empty.<get-empty>|<get-empty>(){}[0]
-    final val path // io.github.kushbhati.netypact.api/Api.path|{}path[0]
-        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/Api.path.<get-path>|<get-path>(){}[0]
-    final val success // io.github.kushbhati.netypact.api/Api.success|{}success[0]
-        final fun <get-success>(): kotlin/Int // io.github.kushbhati.netypact.api/Api.success.<get-success>|<get-success>(){}[0]
-    final val verb // io.github.kushbhati.netypact.api/Api.verb|{}verb[0]
-        final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/Api.verb.<get-verb>|<get-verb>(){}[0]
+    final val empty // io.github.kushbhati.netypact.api/ApiContract.empty|{}empty[0]
+        final fun <get-empty>(): kotlin/Int // io.github.kushbhati.netypact.api/ApiContract.empty.<get-empty>|<get-empty>(){}[0]
+    final val path // io.github.kushbhati.netypact.api/ApiContract.path|{}path[0]
+        final fun <get-path>(): kotlin/String // io.github.kushbhati.netypact.api/ApiContract.path.<get-path>|<get-path>(){}[0]
+    final val success // io.github.kushbhati.netypact.api/ApiContract.success|{}success[0]
+        final fun <get-success>(): kotlin/Int // io.github.kushbhati.netypact.api/ApiContract.success.<get-success>|<get-success>(){}[0]
+    final val verb // io.github.kushbhati.netypact.api/ApiContract.verb|{}verb[0]
+        final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/ApiContract.verb.<get-verb>|<get-verb>(){}[0]
 }
 
 open annotation class io.github.kushbhati.netypact.api/PathParam : kotlin/Annotation { // io.github.kushbhati.netypact.api/PathParam|null[0]

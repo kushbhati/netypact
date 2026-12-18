@@ -27,7 +27,7 @@ class OperationProcessor(
 ) : SymbolProcessor {
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        resolver.getSymbolsWithAnnotation(API)
+        resolver.getSymbolsWithAnnotation(CONTRACT)
             .filterIsInstance<KSClassDeclaration>()
             .forEach { operation -> write(operation) }
 
@@ -52,16 +52,16 @@ class OperationProcessor(
 
     private fun operationOf(operation: KSClassDeclaration): Rendered? {
         val name = operation.nestedName()
-        val api = operation.annotations.firstOrNull { it.netypactName() == "Api" } ?: return null
+        val api = operation.annotations.firstOrNull { it.netypactName() == "ApiContract" } ?: return null
 
         if (operation.classKind != ClassKind.INTERFACE) {
-            return error(operation, "$name is marked @Api but is not an interface")
+            return error(operation, "$name is marked @ApiContract but is not an interface")
         }
 
         // The generated Callable implements the operation as a lambda, which
         // only a fun interface can be built from.
         if (Modifier.FUN !in operation.modifiers) {
-            return error(operation, "$name is marked @Api but is not a fun interface")
+            return error(operation, "$name is marked @ApiContract but is not a fun interface")
         }
 
         val verb = api.enumArgument("verb") ?: return error(operation, "$name has no verb")
@@ -240,13 +240,13 @@ class OperationProcessor(
     private companion object {
         const val PACKAGE = "io.github.kushbhati.netypact.api"
 
-        const val API = "$PACKAGE.Api"
+        const val CONTRACT = "$PACKAGE.ApiContract"
 
         const val UNIT = "kotlin.Unit"
 
         val PLACEHOLDER = Regex("""\{([^}]+)}""")
 
-        val OWN = setOf("Api", "PathScope", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
+        val OWN = setOf("ApiContract", "PathScope", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
 
         val IMPORTS = listOf(
             "io.github.kushbhati.netypact.api.Callable",

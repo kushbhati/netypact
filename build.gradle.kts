@@ -43,8 +43,8 @@ subprojects {
 }
 
 val descriptions = mapOf(
-    "netypact-core" to "Typed HTTP contracts: the @Api annotations, endpoints and error shapes.",
-    "netypact-ksp" to "KSP processor that binds each @Api contract to a server route and a client call.",
+    "netypact-core" to "Typed HTTP contracts: the @ApiContract annotations, endpoints and error shapes.",
+    "netypact-ksp" to "KSP processor that binds each @ApiContract contract to a server route and a client call.",
     "netypact-ktor-server" to "Mounts Netypact contracts as Ktor server routes and maps rejections to error responses.",
     "netypact-ktor-client" to "Calls Netypact contracts through a Ktor HttpClient.",
 )
