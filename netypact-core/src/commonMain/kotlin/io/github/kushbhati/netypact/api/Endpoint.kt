@@ -6,7 +6,7 @@ import kotlin.reflect.KType
  * One operation on the wire: where it lives, how it is called, what it carries
  * and what it answers with.
  *
- * Generated from the `@Api` interface that declares the operation, and the
+ * Generated from the `@ApiContract` interface that declares the operation, and the
  * single declaration of a path: the route a service mounts and the URL a
  * client builds come from this same value, so the two ends cannot drift apart
  * the way two matching string literals in two repositories can.

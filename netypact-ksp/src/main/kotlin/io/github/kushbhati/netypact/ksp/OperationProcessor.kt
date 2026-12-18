@@ -27,7 +27,7 @@ class OperationProcessor(
 ) : SymbolProcessor {
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
-        resolver.getSymbolsWithAnnotation(API)
+        resolver.getSymbolsWithAnnotation(CONTRACT)
             .filterIsInstance<KSClassDeclaration>()
             .forEach { operation -> write(operation) }
 
@@ -52,16 +52,16 @@ class OperationProcessor(
 
     private fun operationOf(operation: KSClassDeclaration): Rendered? {
         val name = operation.nestedName()
-        val api = operation.annotations.firstOrNull { it.netypactName() == "Api" } ?: return null
+        val api = operation.annotations.firstOrNull { it.netypactName() == "ApiContract" } ?: return null
 
         if (operation.classKind != ClassKind.INTERFACE) {
-            return error(operation, "$name is marked @Api but is not an interface")
+            return error(operation, "$name is marked @ApiContract but is not an interface")
         }
 
         // The generated Callable implements the operation as a lambda, which
         // only a fun interface can be built from.
         if (Modifier.FUN !in operation.modifiers) {
-            return error(operation, "$name is marked @Api but is not a fun interface")
+            return error(operation, "$name is marked @ApiContract but is not a fun interface")
         }
 
         val verb = api.enumArgument("verb") ?: return error(operation, "$name has no verb")
@@ -70,7 +70,7 @@ class OperationProcessor(
         val empty = api.argument<Int>("empty") ?: 204
 
         val scopes = scopes(operation) ?: return null
-        val path = scopes.joinToString("") { it.scopePath().orEmpty() } + declaredPath
+        val path = scopes.joinToString("") { it.apiPath().orEmpty() } + declaredPath
 
         if (!path.startsWith("/")) {
             return error(operation, "$name is mounted on '$path', which does not start with '/'")
@@ -131,7 +131,7 @@ class OperationProcessor(
     private fun scopes(operation: KSClassDeclaration): List<KSClassDeclaration>? {
         val direct = operation.superTypes
             .mapNotNull { it.resolve().declaration as? KSClassDeclaration }
-            .filter { it.scopePath() != null }
+            .filter { it.apiPath() != null }
             .toList()
 
         return when (direct.size) {
@@ -139,7 +139,7 @@ class OperationProcessor(
             1 -> scopes(direct.single())?.plus(direct.single())
             else -> error(
                 operation,
-                "${operation.nestedName()} is under more than one @PathScope " +
+                "${operation.nestedName()} is under more than one @ApiPath " +
                     "(${direct.joinToString { it.simpleName.asString() }}); they have no order",
             )
         }
@@ -224,8 +224,8 @@ class OperationProcessor(
             .asReversed()
             .joinToString(".") { it.simpleName.asString() }
 
-    private fun KSClassDeclaration.scopePath(): String? = annotations
-        .firstOrNull { it.netypactName() == "PathScope" }
+    private fun KSClassDeclaration.apiPath(): String? = annotations
+        .firstOrNull { it.netypactName() == "ApiPath" }
         ?.argument<String>("path")
 
     private fun <T> error(at: KSClassDeclaration, message: String): T? {
@@ -240,13 +240,13 @@ class OperationProcessor(
     private companion object {
         const val PACKAGE = "io.github.kushbhati.netypact.api"
 
-        const val API = "$PACKAGE.Api"
+        const val CONTRACT = "$PACKAGE.ApiContract"
 
         const val UNIT = "kotlin.Unit"
 
         val PLACEHOLDER = Regex("""\{([^}]+)}""")
 
-        val OWN = setOf("Api", "PathScope", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
+        val OWN = setOf("ApiContract", "ApiPath", "PathParam", "QueryParam", "RequestHeader", "RequestBody")
 
         val IMPORTS = listOf(
             "io.github.kushbhati.netypact.api.Callable",

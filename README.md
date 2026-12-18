@@ -5,7 +5,7 @@ A contract-first HTTP layer for Kotlin Multiplatform.
 You declare each HTTP operation once, as an annotated `fun interface`. A KSP processor turns it into a route for a Ktor server and a typed call for a Ktor client. Both ends read the path, verb, parameters and status codes from the same generated value, so they can't drift apart.
 
 ```kotlin
-@Api(HttpVerb.POST, "/boards/{board}/notes", success = 201)
+@ApiContract(HttpVerb.POST, "/boards/{board}/notes", success = 201)
 fun interface AddNote {
     suspend fun add(
         @PathParam board: Uuid,
@@ -19,8 +19,8 @@ fun interface AddNote {
 
 | Artifact | Targets | What it holds |
 |---|---|---|
-| `netypact-core` | all | `@Api` and the parameter annotations, `Endpoint`, `ErrorResponse`, error codes, request validation helpers |
-| `netypact-ksp` | KSP | The processor. For each `@Api` it generates `<Name>Routable` and `<Name>Callable` |
+| `netypact-core` | all | `@ApiContract` and the parameter annotations, `Endpoint`, `ErrorResponse`, error codes, request validation helpers |
+| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable` and `<Name>Callable` |
 | `netypact-ktor-server` | JVM | `mountRoute` and `configureRejections` for Ktor's `StatusPages` |
 | `netypact-ktor-client` | all | `bindCall` for a Ktor `HttpClient` |
 
@@ -71,7 +71,7 @@ The server depends on `netypact-ktor-server` and the client on `netypact-ktor-cl
 
 ## Declaring operations
 
-An operation is a `fun interface` marked `@Api`. It has exactly one `suspend` function, and every parameter of that function is marked with where it travels:
+An operation is a `fun interface` marked `@ApiContract`. It has exactly one `suspend` function, and every parameter of that function is marked with where it travels:
 
 | Annotation | Carries | Supported types |
 |---|---|---|
@@ -82,20 +82,20 @@ An operation is a `fun interface` marked `@Api`. It has exactly one `suspend` fu
 
 Each annotation takes an optional wire name. If you leave it out, the parameter's own name is used. Enums are sent by `name` and read back with `valueOf`.
 
-`@Api` also sets the response status:
+`@ApiContract` also sets the response status:
 
 - `success` is the status for a normal answer. The default is 200.
 - `empty` is the status when a nullable result comes back `null`. The default is 204.
 
 These are part of the contract, because a client is written against them.
 
-`@PathScope` puts a shared prefix on every operation under an interface:
+`@ApiPath` puts a shared prefix on every operation under an interface:
 
 ```kotlin
-@PathScope("/v1/orgs/{org}")
+@ApiPath("/v1/orgs/{org}")
 interface Orgs
 
-@Api(HttpVerb.DELETE, "/members/{member}")
+@ApiContract(HttpVerb.DELETE, "/members/{member}")
 fun interface RemoveMember : Orgs {
     suspend fun remove(@PathParam org: String, @PathParam member: Long)
 }
