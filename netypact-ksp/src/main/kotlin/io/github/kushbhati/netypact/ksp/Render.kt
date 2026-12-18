@@ -147,6 +147,55 @@ private fun routable(name: String, type: String, function: String, members: List
     """.trimMargin()
 }
 
+/**
+ * The `mountRoute` overloads for one contract, written into [MOUNT_PACKAGE] so
+ * that one import reaches every contract's overloads, whichever module or
+ * package declares the contract.
+ *
+ * [packageName] is the contract's package, [name] its generated symbol name and
+ * [type] its name nested inside that package.
+ */
+internal fun mounter(packageName: String, name: String, type: String, jvm: Boolean): String {
+    // Written out in full rather than imported, so no name in the contract's
+    // package can collide with one here.
+    val contract = "$packageName.$type"
+    val routable = "$packageName.${name}Routable"
+
+    // Two overloads. The plain one serves `mountRoute(impl)`, chosen by the
+    // type of the argument. The generic one serves `mountRoute<AddNote> { ... }`:
+    // `T` only picks the overload, dropping every one whose bound AddNote does
+    // not meet, and the parameter stays the contract rather than `T` because
+    // Kotlin converts a lambda to a fun interface only where the parameter is
+    // declared as that interface.
+    //
+    // On the JVM both erase to the same method, so the generic one is renamed
+    // there. Other platforms tell them apart without help, and reject @JvmName
+    // in code generated for one of their targets alone.
+    val rename = if (jvm) "@kotlin.jvm.JvmName(\"mountRoute$name\")\n" else ""
+
+    return """
+        |package $MOUNT_PACKAGE
+        |
+        |public fun $MOUNTER.mountRoute(api: $contract): Unit = mount($routable, api)
+        |
+        |${rename}public fun <T : $contract> $MOUNTER.mountRoute(api: $contract): Unit = mount($routable, api)
+        |
+    """.trimMargin()
+}
+
+/**
+ * The generated file holding [mounter]'s output, named after the contract's
+ * full name. Every module writes into the same package, and on the JVM each
+ * file becomes a class, so two files with one name would hide each other.
+ */
+internal fun mountFileName(packageName: String, name: String): String =
+    packageName.split('.').filter { it.isNotEmpty() }
+        .joinToString("") { segment -> segment.replaceFirstChar { it.uppercaseChar() } } + name + "Mount"
+
+internal const val MOUNT_PACKAGE = "io.github.kushbhati.netypact.mount"
+
+private const val MOUNTER = "io.github.kushbhati.netypact.api.Mounter"
+
 private fun callable(
     name: String,
     type: String,

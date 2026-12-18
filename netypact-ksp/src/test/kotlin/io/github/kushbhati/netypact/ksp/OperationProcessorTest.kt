@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCompilerApi::class)
@@ -46,6 +47,19 @@ class OperationProcessorTest {
         assertContains(generated, "public val AddNoteCallable: Callable<AddNote>")
         assertContains(generated, "values.value(\"board\") { Uuid.parse(it) }")
         assertContains(generated, "values.valueOrNull(\"order\") { sample.Sort.valueOf(it) }")
+
+        val mount = compiled.generated("SampleAddNoteMount.kt")
+        assertContains(mount, "package io.github.kushbhati.netypact.mount")
+        assertContains(
+            mount,
+            "public fun io.github.kushbhati.netypact.api.Mounter.mountRoute(api: sample.AddNote): Unit = " +
+                "mount(sample.AddNoteRoutable, api)",
+        )
+        assertContains(
+            mount,
+            "public fun <T : sample.AddNote> io.github.kushbhati.netypact.api.Mounter.mountRoute(api: sample.AddNote): Unit = " +
+                "mount(sample.AddNoteRoutable, api)",
+        )
     }
 
     @Test
@@ -84,6 +98,108 @@ class OperationProcessorTest {
 
         assertEquals(ExitCode.OK, compiled.result.exitCode, compiled.result.messages)
         assertContains(compiled.generated("RemoveMemberOperation.kt"), "path = \"/v1/orgs/{org}/members/{member}\"")
+    }
+
+    @Test
+    fun `mounts each contract by naming it`() {
+        val compiled = compile(
+            """
+            @ApiContract(HttpVerb.POST, "/notes")
+            fun interface AddNote {
+                suspend fun add(@RequestBody text: String): String
+            }
+
+            @ApiContract(HttpVerb.DELETE, "/notes/{id}")
+            fun interface RemoveNote {
+                suspend fun remove(@PathParam id: Long)
+            }
+
+            interface Boards {
+                @ApiContract(HttpVerb.GET, "/boards")
+                fun interface ListBoards {
+                    suspend fun list(): List<String>
+                }
+            }
+            """,
+            extra = listOf(
+                usage(
+                    """
+                    class Notes : AddNote, RemoveNote {
+                        override suspend fun add(text: String) = text
+                        override suspend fun remove(id: Long) {}
+                    }
+
+                    class Remover : RemoveNote {
+                        override suspend fun remove(id: Long) {}
+                    }
+
+                    fun mounted(): List<String> = recording { mounter ->
+                        val notes = Notes()
+                        mounter.mountRoute<AddNote>(notes)
+                        mounter.mountRoute<RemoveNote>(notes)
+                        mounter.mountRoute<Boards.ListBoards> { listOf("main") }
+                        mounter.mountRoute(Remover())
+                    }
+                    """,
+                ),
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compiled.result.exitCode, compiled.result.messages)
+        assertEquals(listOf("/notes", "/notes/{id}", "/boards", "/notes/{id}"), compiled.mounted())
+    }
+
+    @Test
+    fun `mounts contracts that share a nested name from one import`() {
+        val other = SourceFile.kotlin(
+            "Other.kt",
+            """
+            package sample.other
+
+            import io.github.kushbhati.netypact.api.*
+
+            interface Notes {
+                @ApiContract(HttpVerb.GET, "/other/notes")
+                fun interface List {
+                    suspend fun list(): String
+                }
+            }
+            """.trimIndent(),
+        )
+
+        val compiled = compile(
+            """
+            interface Notes {
+                @ApiContract(HttpVerb.GET, "/notes")
+                fun interface List {
+                    suspend fun list(): String
+                }
+            }
+            """,
+            extra = listOf(
+                other,
+                usage(
+                    """
+                    fun mounted(): List<String> = recording { mounter ->
+                        mounter.mountRoute<Notes.List> { "here" }
+                        mounter.mountRoute<sample.other.Notes.List> { "there" }
+                    }
+                    """,
+                ),
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compiled.result.exitCode, compiled.result.messages)
+        assertEquals(listOf("/notes", "/other/notes"), compiled.mounted())
+
+        compiled.generated("SampleNotesListMount.kt")
+        compiled.generated("SampleOtherNotesListMount.kt")
+    }
+
+    @Test
+    fun `renames the generic overload only on the JVM`() {
+        assertContains(mounter("sample", "AddNote", "AddNote", jvm = true), "@kotlin.jvm.JvmName(\"mountRouteAddNote\")")
+        assertFalse("JvmName" in mounter("sample", "AddNote", "AddNote", jvm = false))
     }
 
     @Test
@@ -227,10 +343,47 @@ class OperationProcessorTest {
         """,
     ).assertRejected("ListNotes is under more than one @ApiPath")
 
+    /**
+     * Code that calls the generated overloads, in a file of its own so it can
+     * import them. `recording` runs a block against a [Mounter] that keeps the
+     * path of everything mounted on it.
+     */
+    private fun usage(body: String): SourceFile {
+        val lines = body.trimIndent().lines()
+        val imports = lines.takeWhile { it.startsWith("import ") || it.isBlank() }
+
+        return SourceFile.kotlin(
+            "Usage.kt",
+            """
+            |package sample
+            |
+            |import io.github.kushbhati.netypact.api.*
+            |import io.github.kushbhati.netypact.mount.mountRoute
+            |${imports.joinToString("\n")}
+            |
+            |fun recording(block: (Mounter) -> Unit): List<String> {
+            |    val paths = mutableListOf<String>()
+            |    block(
+            |        object : Mounter {
+            |            override fun <A> mount(routable: Routable<A>, api: A) {
+            |                paths += routable.endpoint.path
+            |            }
+            |        },
+            |    )
+            |    return paths
+            |}
+            |
+            |${lines.drop(imports.size).joinToString("\n")}
+            """.trimMargin(),
+        )
+    }
+
     private class Compiled(
         val result: JvmCompilationResult,
         private val compilation: KotlinCompilation,
     ) {
+        fun mounted(): Any? = result.classLoader.loadClass("sample.UsageKt").getMethod("mounted").invoke(null)
+
         fun generated(file: String): String =
             compilation.kspSourcesDir.walkTopDown().single { it.name == file }.readText()
 

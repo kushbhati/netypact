@@ -3,6 +3,7 @@ package io.github.kushbhati.netypact.ksp
 import com.google.devtools.ksp.getDeclaredFunctions
 import com.google.devtools.ksp.processing.CodeGenerator
 import com.google.devtools.ksp.processing.Dependencies
+import com.google.devtools.ksp.processing.JvmPlatformInfo
 import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
 import com.google.devtools.ksp.processing.SymbolProcessor
@@ -18,12 +19,17 @@ import com.google.devtools.ksp.symbol.Modifier
 
 class OperationProcessorProvider : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor =
-        OperationProcessor(environment.codeGenerator, environment.logger)
+        OperationProcessor(
+            environment.codeGenerator,
+            environment.logger,
+            jvm = environment.platforms.any { it is JvmPlatformInfo },
+        )
 }
 
 class OperationProcessor(
     private val codeGenerator: CodeGenerator,
     private val logger: KSPLogger,
+    private val jvm: Boolean = true,
 ) : SymbolProcessor {
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
@@ -47,6 +53,16 @@ class OperationProcessor(
             IMPORTS.forEach { out.write("import $it\n") }
             out.write("\n")
             out.write(rendered.source)
+        }
+
+        val packageName = operation.packageName.asString()
+
+        codeGenerator.createNewFile(
+            Dependencies(aggregating = false, *rendered.sources.toTypedArray()),
+            MOUNT_PACKAGE,
+            mountFileName(packageName, name),
+        ).writer().use { out ->
+            out.write(mounter(packageName, name, operation.nestedName(), jvm))
         }
     }
 
