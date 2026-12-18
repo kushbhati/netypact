@@ -3,6 +3,15 @@ name: CI
 # Pull requests only: pushes to main are checked locally before they go up.
 on:
   pull_request:
+    # A PR that only touches docs has nothing to build.
+    paths-ignore:
+      - '**/*.md'
+      - '.github/pull_request_template.md'
+
+# A new push to a PR cancels the run for the push before it.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   check:

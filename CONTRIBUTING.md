@@ -37,9 +37,15 @@ The diff in `api/` is what reviewers read to see what changed for users. Keep it
 
 ## Pull requests
 
-- Keep each PR to one change, and write a commit message that says what changed and why.
+- **Branch:** branch from `main` and name it `<category>/<topic>` in lowercase kebab-case, where category is `feature`, `fix`, `docs` or `chore`. For example, `feature/api-contract` or `fix/enum-query-params`.
+- Keep each PR to one change.
+- **Commits:** PRs are squash-merged, and the squashed commit lists every commit message in the PR. Before asking for review, arrange the branch into logical commits. Each commit is one self-contained step that builds on its own, with a message that says what changed and why. Fold fixups (typos, review feedback, forgotten files) into the commit they belong to and force-push.
+- **Title:** what changes for users, as an imperative sentence in sentence case, under 70 characters, with no trailing period. For example, "Fix enum query params sent by toString", not "Use .name in Render.kt".
+- **Description:** fill in the template GitHub opens with the PR. "How to review" is optional. Use it when most of the diff is mechanical.
+- **Keep to this repository.** Describe the change in terms of Netypact alone. Leave out the projects that use it, other repositories, and plans made elsewhere. Testing should be steps anyone with this repository can repeat.
+- Mark a PR that breaks the public API with the `breaking` label, and say how to migrate under "Breaking changes".
 - Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for anything users will notice.
-- CI runs `./gradlew check` on every PR. It has to pass before a merge.
+- CI runs `./gradlew check` on every PR that changes code. It has to pass before a merge.
 
 ## License
 
