@@ -9,6 +9,8 @@ All notable changes to Netypact are recorded here. The format follows [Keep a Ch
 - `Mounter` in `netypact-core`, and generated `mountRoute(api)` and `mountRoute<Contract>(api)` overloads on it for each contract, all in the package `io.github.kushbhati.netypact.mount`. A server names the contract it implements, or passes an implementation of it, instead of its generated `Routable`.
 - `Route.contracts { }` in `netypact-ktor-server`, which mounts those overloads on a Ktor route.
 - `@ApiMapping` and `@ApiMapper` in `netypact-core`. `@ApiMapping` marks a `val` holding an implementation of a contract, read from the property's type; `@ApiMapper` marks a class or object that holds such properties.
+- `Host` in `netypact-core`, and a generated `bindCall<Contract>()` overload on it for each contract, in the package `io.github.kushbhati.netypact.call`. A client names the contract it calls instead of its generated `Callable`.
+- `HttpClient.host(baseUrl, format, refused)` in `netypact-ktor-client`, which sets where calls go once for every contract bound through it.
 - For each `@ApiMapper`, `netypact-ksp` generates `mount(mapper)` in `io.github.kushbhati.netypact.mount`, and for top-level mappings `mountDefault()` in the package set by the KSP option `netypact.mountPackage`. It rejects misused mappings at compile time.
 
 ### Changed
