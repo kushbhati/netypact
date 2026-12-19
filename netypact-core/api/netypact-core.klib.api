@@ -19,6 +19,14 @@ open annotation class io.github.kushbhati.netypact.api/ApiContract : kotlin/Anno
         final fun <get-verb>(): io.github.kushbhati.netypact.api/HttpVerb // io.github.kushbhati.netypact.api/ApiContract.verb.<get-verb>|<get-verb>(){}[0]
 }
 
+open annotation class io.github.kushbhati.netypact.api/ApiMapper : kotlin/Annotation { // io.github.kushbhati.netypact.api/ApiMapper|null[0]
+    constructor <init>() // io.github.kushbhati.netypact.api/ApiMapper.<init>|<init>(){}[0]
+}
+
+open annotation class io.github.kushbhati.netypact.api/ApiMapping : kotlin/Annotation { // io.github.kushbhati.netypact.api/ApiMapping|null[0]
+    constructor <init>() // io.github.kushbhati.netypact.api/ApiMapping.<init>|<init>(){}[0]
+}
+
 open annotation class io.github.kushbhati.netypact.api/ApiPath : kotlin/Annotation { // io.github.kushbhati.netypact.api/ApiPath|null[0]
     constructor <init>(kotlin/String) // io.github.kushbhati.netypact.api/ApiPath.<init>|<init>(kotlin.String){}[0]
 

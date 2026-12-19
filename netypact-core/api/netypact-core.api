@@ -5,6 +5,12 @@ public abstract interface annotation class io/github/kushbhati/netypact/api/ApiC
 	public abstract fun verb ()Lio/github/kushbhati/netypact/api/HttpVerb;
 }
 
+public abstract interface annotation class io/github/kushbhati/netypact/api/ApiMapper : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class io/github/kushbhati/netypact/api/ApiMapping : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class io/github/kushbhati/netypact/api/ApiPath : java/lang/annotation/Annotation {
 	public abstract fun path ()Ljava/lang/String;
 }
