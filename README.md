@@ -19,8 +19,8 @@ fun interface AddNote {
 
 | Artifact | Targets | What it holds |
 |---|---|---|
-| `netypact-core` | all | `@ApiContract` and the parameter annotations, `Endpoint`, `Mounter`, `ErrorResponse`, error codes, request validation helpers |
-| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable`, `<Name>Callable` and `mountRoute` overloads |
+| `netypact-core` | all | `@ApiContract`, `@ApiMapping`, `@ApiMapper` and the parameter annotations, `Endpoint`, `Mounter`, `ErrorResponse`, error codes, request validation helpers |
+| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable`, `<Name>Callable` and `mountRoute` overloads, and for each `@ApiMapping` the `mount` functions |
 | `netypact-ktor-server` | JVM | `contracts`, `mountRoute` and `configureRejections` for Ktor's `StatusPages` |
 | `netypact-ktor-client` | all | `bindCall` for a Ktor `HttpClient` |
 
@@ -125,6 +125,53 @@ fun Application.module() {
 ```
 
 Inside `contracts`, each contract has its own `mountRoute` overloads. An object that implements one contract mounts as `mountRoute(impl)`. A lambda needs the type argument, `mountRoute<AddNote> { ... }`, and so does an object that implements several contracts, once for each. The overloads for every contract are generated into one package, so a single `import io.github.kushbhati.netypact.mount.mountRoute` reaches all of them. Outside the block, `mountRoute(AddNoteRoutable, impl)` mounts a generated `Routable` directly.
+
+### Mapping implementations
+
+Instead of mounting each contract by hand, mark the `val` that holds its implementation with `@ApiMapping`, and the processor writes the mounting. The contract is read from the property's type, which is usually inferred:
+
+```kotlin
+@ApiMapping
+val addNote = AddNote { board, trace, note -> notes.add(board, note) }
+
+@ApiMapper
+object ModerationRoutes {
+    @ApiMapping
+    val archiveNote = ArchiveNote { board, note -> notes.archive(board, note) }
+}
+
+routing {
+    contracts { mountDefault() }
+    authenticate("admin") {
+        contracts { mount(ModerationRoutes) }
+    }
+}
+```
+
+Where a mapping is declared decides what mounts it:
+
+- A top-level mapping is mounted by `mountDefault()`, generated into the package set by the KSP option `netypact.mountPackage`.
+- A mapping inside a class or object marked `@ApiMapper` is mounted by `mount(thatMapper)`, generated into `io.github.kushbhati.netypact.mount` beside the `mountRoute` overloads. An object is passed by name, a class as an instance.
+
+A mapping's type may be any implementation of a contract: a SAM constructor such as `AddNote { ... }` or `AddNote(::addNote)`, an object expression, or an object that implements several contracts, which maps each of them.
+
+Running the processor on the server module takes KSP, and the package for `mountDefault` when there are top-level mappings:
+
+```kotlin
+plugins {
+    id("com.google.devtools.ksp")
+}
+
+dependencies {
+    ksp("io.github.kushbhati:netypact-ksp:0.1.0-experimental.1")
+}
+
+ksp {
+    arg("netypact.mountPackage", "com.example.app")
+}
+```
+
+The contracts can come from a compiled dependency. The processor rejects a misused mapping at compile time. Examples are a property whose type is not a contract, a `var`, a mapping inside a class or object that is not `@ApiMapper`, a mapper that holds no mapping, or one contract mapped twice.
 
 `configureRejections` covers failures that happen before your implementation runs. These are unreadable bodies, unsupported media types, path or query values of the wrong shape, and the `InvalidRequestFieldException`, `UnauthenticatedException` and `ForbiddenException` types. It answers each one with an `ErrorResponse`.
 
