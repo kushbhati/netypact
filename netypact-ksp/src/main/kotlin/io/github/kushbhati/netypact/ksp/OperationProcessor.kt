@@ -232,14 +232,6 @@ class OperationProcessor(
     private fun KSAnnotation.named(fallback: String): String =
         argument<String>("name").orEmpty().ifEmpty { fallback }
 
-    private fun KSClassDeclaration.symbolName(): String = nestedName().replace(".", "")
-
-    private fun KSClassDeclaration.nestedName(): String =
-        generateSequence(this) { it.parentDeclaration as? KSClassDeclaration }
-            .toList()
-            .asReversed()
-            .joinToString(".") { it.simpleName.asString() }
-
     private fun KSClassDeclaration.apiPath(): String? = annotations
         .firstOrNull { it.netypactName() == "ApiPath" }
         ?.argument<String>("path")

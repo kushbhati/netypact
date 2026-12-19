@@ -1,6 +1,7 @@
 package io.github.kushbhati.netypact.ksp
 
 import com.google.devtools.ksp.symbol.KSAnnotation
+import com.google.devtools.ksp.symbol.KSClassDeclaration
 import com.google.devtools.ksp.symbol.KSType
 import com.google.devtools.ksp.symbol.Variance
 
@@ -12,6 +13,16 @@ internal fun KSAnnotation.enumArgument(name: String): String? =
         is KSType -> value.declaration.simpleName.asString()
         else -> value?.toString()?.substringAfterLast('.')
     }
+
+/** This declaration's name inside its package, such as `Boards.ListBoards`. */
+internal fun KSClassDeclaration.nestedName(): String =
+    generateSequence(this) { it.parentDeclaration as? KSClassDeclaration }
+        .toList()
+        .asReversed()
+        .joinToString(".") { it.simpleName.asString() }
+
+/** [nestedName] without its dots, the stem of every generated symbol: `BoardsListBoards`. */
+internal fun KSClassDeclaration.symbolName(): String = nestedName().replace(".", "")
 
 internal fun KSType.source(): String {
     val name = declaration.qualifiedName?.asString() ?: declaration.simpleName.asString()
@@ -188,13 +199,13 @@ internal fun mounter(packageName: String, name: String, type: String, jvm: Boole
  * full name. Every module writes into the same package, and on the JVM each
  * file becomes a class, so two files with one name would hide each other.
  */
-internal fun mountFileName(packageName: String, name: String): String =
+internal fun mountFileName(packageName: String, name: String, suffix: String = "Mount"): String =
     packageName.split('.').filter { it.isNotEmpty() }
-        .joinToString("") { segment -> segment.replaceFirstChar { it.uppercaseChar() } } + name + "Mount"
+        .joinToString("") { segment -> segment.replaceFirstChar { it.uppercaseChar() } } + name + suffix
 
 internal const val MOUNT_PACKAGE = "io.github.kushbhati.netypact.mount"
 
-private const val MOUNTER = "io.github.kushbhati.netypact.api.Mounter"
+internal const val MOUNTER = "io.github.kushbhati.netypact.api.Mounter"
 
 private fun callable(
     name: String,
