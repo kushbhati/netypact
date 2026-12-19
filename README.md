@@ -20,7 +20,7 @@ fun interface AddNote {
 | Artifact | Targets | What it holds |
 |---|---|---|
 | `netypact-core` | all | `@ApiContract`, `@ApiMapping`, `@ApiMapper` and the parameter annotations, `Endpoint`, `Mounter`, `ErrorResponse`, error codes, request validation helpers |
-| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable`, `<Name>Callable` and `mountRoute` overloads, and for each `@ApiMapping` the `mount` functions |
+| `netypact-ksp` | KSP | The processor. For each `@ApiContract` it generates `<Name>Routable`, `<Name>Callable`, `mountRoute` overloads and a `bindCall` overload, and for each `@ApiMapping` the `mount` functions |
 | `netypact-ktor-server` | JVM | `contracts`, `mountRoute` and `configureRejections` for Ktor's `StatusPages` |
 | `netypact-ktor-client` | all | `bindCall` for a Ktor `HttpClient` |
 
@@ -179,17 +179,20 @@ The contracts can come from a compiled dependency. The processor rejects a misus
 
 ```kotlin
 val client = HttpClient { install(ContentNegotiation) { json() } }
+val notes = client.host("https://api.example.com")
 
-val addNote: AddNote = client.bindCall(AddNoteCallable, baseUrl = "https://api.example.com")
+val addNote = notes.bindCall<AddNote>()
 val saved = addNote.add(board, trace = "abc", note = Note("hello"))
 ```
 
+`host` sets where calls go once, and `bindCall<Contract>()` returns the contract with every call sent there. Each contract has its own `bindCall` overload, and the overloads for every contract are generated into one package, so a single `import io.github.kushbhati.netypact.call.bindCall` reaches all of them. The type argument is required, because it is the only thing that picks the overload. Its one parameter is there to keep the overloads apart, so leave it out. Outside a host, `client.bindCall(AddNoteCallable, baseUrl)` binds a generated `Callable` directly.
+
 A non-2xx answer throws `CallRefusedException`. It carries the status code and the server's `ErrorResponse`, which is null if the body wasn't one, such as a proxy or gateway error page.
 
-You can change two things:
+`host` and `bindCall` take two more arguments:
 
-- Pass `format` to set the `Accept` and `Content-Type` headers. You don't need to if your client's configuration already picks the wire format.
-- Pass `refused` to throw your own exception type instead.
+- `format` sets the `Accept` and `Content-Type` headers. You don't need it if your client's configuration already picks the wire format.
+- `refused` throws your own exception type instead.
 
 ## Errors
 

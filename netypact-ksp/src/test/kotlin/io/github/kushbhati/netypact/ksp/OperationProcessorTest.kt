@@ -60,6 +60,14 @@ class OperationProcessorTest {
             "public fun <T : sample.AddNote> io.github.kushbhati.netypact.api.Mounter.mountRoute(api: sample.AddNote): Unit = " +
                 "mount(sample.AddNoteRoutable, api)",
         )
+
+        val call = compiled.generated("SampleAddNoteCall.kt")
+        assertContains(call, "package io.github.kushbhati.netypact.call")
+        assertContains(
+            call,
+            "public fun <T : sample.AddNote> io.github.kushbhati.netypact.api.Host.bindCall(unused: T? = null): sample.AddNote = " +
+                "bind(sample.AddNoteCallable)",
+        )
     }
 
     @Test
@@ -194,6 +202,50 @@ class OperationProcessorTest {
 
         compiled.generated("SampleNotesListMount.kt")
         compiled.generated("SampleOtherNotesListMount.kt")
+    }
+
+    @Test
+    fun `binds each contract by naming it`() {
+        val compiled = compile(
+            """
+            @ApiContract(HttpVerb.POST, "/notes")
+            fun interface AddNote {
+                suspend fun add(@RequestBody text: String): String
+            }
+
+            @ApiContract(HttpVerb.DELETE, "/notes/{id}")
+            fun interface RemoveNote {
+                suspend fun remove(@PathParam id: Long)
+            }
+
+            interface Boards {
+                @ApiContract(HttpVerb.GET, "/boards")
+                fun interface ListBoards {
+                    suspend fun list(): String
+                }
+            }
+            """,
+            extra = listOf(
+                usage(
+                    """
+                    fun called(): List<String> = calling { host ->
+                        val add = host.bindCall<AddNote>()
+                        val remove = host.bindCall<RemoveNote>()
+                        val list = host.bindCall<Boards.ListBoards>()
+                        now { add.add("hi") }
+                        now { remove.remove(7) }
+                        now { list.list() }
+                    }
+                    """,
+                ),
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compiled.result.exitCode, compiled.result.messages)
+        assertEquals(
+            listOf("POST /notes {} hi", "DELETE /notes/{id} {id=7} null", "GET /boards {} null"),
+            compiled.called(),
+        )
     }
 
     @Test
@@ -346,7 +398,8 @@ class OperationProcessorTest {
     /**
      * Code that calls the generated overloads, in a file of its own so it can
      * import them. `recording` runs a block against a [Mounter] that keeps the
-     * path of everything mounted on it.
+     * path of everything mounted on it, and `calling` one against a [Host] that
+     * keeps the verb, path, path values and body of every call sent to it.
      */
     private fun usage(body: String): SourceFile {
         val lines = body.trimIndent().lines()
@@ -358,7 +411,11 @@ class OperationProcessorTest {
             |package sample
             |
             |import io.github.kushbhati.netypact.api.*
+            |import io.github.kushbhati.netypact.call.bindCall
             |import io.github.kushbhati.netypact.mount.mountRoute
+            |import kotlin.coroutines.Continuation
+            |import kotlin.coroutines.EmptyCoroutineContext
+            |import kotlin.coroutines.startCoroutine
             |${imports.joinToString("\n")}
             |
             |fun recording(block: (Mounter) -> Unit): List<String> {
@@ -373,6 +430,26 @@ class OperationProcessorTest {
             |    return paths
             |}
             |
+            |fun calling(block: (Host) -> Unit): List<String> {
+            |    val sent = mutableListOf<String>()
+            |    block(
+            |        object : Host {
+            |            override fun <A> bind(callable: Callable<A>): A = callable.make { values ->
+            |                val endpoint = callable.endpoint
+            |                "${'$'}{endpoint.verb} ${'$'}{endpoint.path} ${'$'}{values.path} ${'$'}{values.body}".also { sent += it }
+            |            }
+            |        },
+            |    )
+            |    return sent
+            |}
+            |
+            |// Nothing the tests call suspends, so the block finishes before this returns.
+            |fun <T> now(block: suspend () -> T): T {
+            |    var result: Result<T>? = null
+            |    block.startCoroutine(Continuation(EmptyCoroutineContext) { result = it })
+            |    return result!!.getOrThrow()
+            |}
+            |
             |${lines.drop(imports.size).joinToString("\n")}
             """.trimMargin(),
         )
@@ -383,6 +460,8 @@ class OperationProcessorTest {
         private val compilation: KotlinCompilation,
     ) {
         fun mounted(): Any? = result.classLoader.loadClass("sample.UsageKt").getMethod("mounted").invoke(null)
+
+        fun called(): Any? = result.classLoader.loadClass("sample.UsageKt").getMethod("called").invoke(null)
 
         fun generated(file: String): String =
             compilation.kspSourcesDir.walkTopDown().single { it.name == file }.readText()

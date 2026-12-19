@@ -45,6 +45,10 @@ public final class io/github/kushbhati/netypact/api/Endpoint {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class io/github/kushbhati/netypact/api/Host {
+	public abstract fun bind (Lio/github/kushbhati/netypact/api/Callable;)Ljava/lang/Object;
+}
+
 public final class io/github/kushbhati/netypact/api/HttpVerb : java/lang/Enum {
 	public static final field DELETE Lio/github/kushbhati/netypact/api/HttpVerb;
 	public static final field GET Lio/github/kushbhati/netypact/api/HttpVerb;

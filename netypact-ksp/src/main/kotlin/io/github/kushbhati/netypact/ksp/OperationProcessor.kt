@@ -64,6 +64,14 @@ class OperationProcessor(
         ).writer().use { out ->
             out.write(mounter(packageName, name, operation.nestedName(), jvm))
         }
+
+        codeGenerator.createNewFile(
+            Dependencies(aggregating = false, *rendered.sources.toTypedArray()),
+            CALL_PACKAGE,
+            mountFileName(packageName, name, suffix = "Call"),
+        ).writer().use { out ->
+            out.write(caller(packageName, name, operation.nestedName()))
+        }
     }
 
     private fun operationOf(operation: KSClassDeclaration): Rendered? {

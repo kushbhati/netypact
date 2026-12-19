@@ -1,6 +1,7 @@
 package io.github.kushbhati.netypact.ktor.client
 
 import io.github.kushbhati.netypact.api.Callable
+import io.github.kushbhati.netypact.api.Host
 import io.github.kushbhati.netypact.api.HttpVerb
 import io.github.kushbhati.netypact.dto.ErrorResponse
 import io.ktor.client.HttpClient
@@ -44,7 +45,7 @@ fun <A> HttpClient.bindCall(
     callable: Callable<A>,
     baseUrl: String,
     format: ContentType? = null,
-    refused: suspend (HttpResponse) -> Throwable = { CallRefusedException(it.status.value, it.errorResponseOrNull()) },
+    refused: suspend (HttpResponse) -> Throwable = ::callRefused,
 ): A {
     val endpoint = callable.endpoint
 
@@ -72,6 +73,33 @@ fun <A> HttpClient.bindCall(
         }
     }
 }
+
+/**
+ * This client as a [Host] at [baseUrl], so an operation is bound by naming its
+ * contract rather than its generated `Callable`:
+ *
+ * ```
+ * val notes = client.host("https://api.example.com")
+ * val addNote = notes.bindCall<AddNote>()
+ * ```
+ *
+ * [format] and [refused] apply to every call bound through it, as they do to
+ * [bindCall].
+ */
+fun HttpClient.host(
+    baseUrl: String,
+    format: ContentType? = null,
+    refused: suspend (HttpResponse) -> Throwable = ::callRefused,
+): Host {
+    val client = this
+
+    return object : Host {
+        override fun <A> bind(callable: Callable<A>): A = client.bindCall(callable, baseUrl, format, refused)
+    }
+}
+
+private suspend fun callRefused(response: HttpResponse): Throwable =
+    CallRefusedException(response.status.value, response.errorResponseOrNull())
 
 /**
  * This response's body as an [ErrorResponse], or null when it is not one.

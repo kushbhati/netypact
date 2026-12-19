@@ -30,5 +30,11 @@ kotlin {
             // HttpResponse, so both are in this module's signatures.
             api(libs.ktor.client.core)
         }
+        // JVM only: the module's logic is common, and the JVM runs it without a
+        // browser or a simulator.
+        jvmTest.dependencies {
+            implementation(libs.ktor.client.mock)
+            implementation(kotlin("test"))
+        }
     }
 }

@@ -2,6 +2,8 @@ public final class io/github/kushbhati/netypact/ktor/client/BindCallKt {
 	public static final fun bindCall (Lio/ktor/client/HttpClient;Lio/github/kushbhati/netypact/api/Callable;Ljava/lang/String;Lio/ktor/http/ContentType;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
 	public static synthetic fun bindCall$default (Lio/ktor/client/HttpClient;Lio/github/kushbhati/netypact/api/Callable;Ljava/lang/String;Lio/ktor/http/ContentType;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ljava/lang/Object;
 	public static final fun errorResponseOrNull (Lio/ktor/client/statement/HttpResponse;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun host (Lio/ktor/client/HttpClient;Ljava/lang/String;Lio/ktor/http/ContentType;Lkotlin/jvm/functions/Function2;)Lio/github/kushbhati/netypact/api/Host;
+	public static synthetic fun host$default (Lio/ktor/client/HttpClient;Ljava/lang/String;Lio/ktor/http/ContentType;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/kushbhati/netypact/api/Host;
 }
 
 public final class io/github/kushbhati/netypact/ktor/client/CallRefusedException : java/lang/RuntimeException {

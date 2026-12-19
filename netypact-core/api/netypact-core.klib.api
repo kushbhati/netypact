@@ -96,6 +96,10 @@ final enum class io.github.kushbhati.netypact.error/CommonErrorCode : io.github.
     }
 }
 
+abstract interface io.github.kushbhati.netypact.api/Host { // io.github.kushbhati.netypact.api/Host|null[0]
+    abstract fun <#A1: kotlin/Any?> bind(io.github.kushbhati.netypact.api/Callable<#A1>): #A1 // io.github.kushbhati.netypact.api/Host.bind|bind(io.github.kushbhati.netypact.api.Callable<0:0>){0§<kotlin.Any?>}[0]
+}
+
 abstract interface io.github.kushbhati.netypact.api/Mounter { // io.github.kushbhati.netypact.api/Mounter|null[0]
     abstract fun <#A1: kotlin/Any?> mount(io.github.kushbhati.netypact.api/Routable<#A1>, #A1) // io.github.kushbhati.netypact.api/Mounter.mount|mount(io.github.kushbhati.netypact.api.Routable<0:0>;0:0){0§<kotlin.Any?>}[0]
 }

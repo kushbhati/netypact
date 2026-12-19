@@ -195,7 +195,7 @@ internal fun mounter(packageName: String, name: String, type: String, jvm: Boole
 }
 
 /**
- * The generated file holding [mounter]'s output, named after the contract's
+ * The generated file holding [mounter]'s or [caller]'s output, named after the contract's
  * full name. Every module writes into the same package, and on the JVM each
  * file becomes a class, so two files with one name would hide each other.
  */
@@ -203,9 +203,35 @@ internal fun mountFileName(packageName: String, name: String, suffix: String = "
     packageName.split('.').filter { it.isNotEmpty() }
         .joinToString("") { segment -> segment.replaceFirstChar { it.uppercaseChar() } } + name + suffix
 
+/**
+ * The `bindCall` overload for one contract, written into [CALL_PACKAGE] for the
+ * same reason [mounter] writes into [MOUNT_PACKAGE].
+ *
+ * `T` only picks the overload, as in [mounter]'s generic one. It is also the
+ * type of the unused parameter, because Kotlin treats overloads whose only
+ * difference is a type parameter's bound as one function declared twice: the
+ * parameter makes the signatures differ, on the JVM by erasure and elsewhere
+ * by the bound itself.
+ */
+internal fun caller(packageName: String, name: String, type: String): String {
+    val contract = "$packageName.$type"
+    val callable = "$packageName.${name}Callable"
+
+    return """
+        |package $CALL_PACKAGE
+        |
+        |public fun <T : $contract> $HOST.bindCall(unused: T? = null): $contract = bind($callable)
+        |
+    """.trimMargin()
+}
+
 internal const val MOUNT_PACKAGE = "io.github.kushbhati.netypact.mount"
 
 internal const val MOUNTER = "io.github.kushbhati.netypact.api.Mounter"
+
+internal const val CALL_PACKAGE = "io.github.kushbhati.netypact.call"
+
+internal const val HOST = "io.github.kushbhati.netypact.api.Host"
 
 private fun callable(
     name: String,
